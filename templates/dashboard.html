@@ -709,6 +709,16 @@
                 : `<tr><td colspan="4" class="py-4 text-center text-emerald-300/50">No Delta/Beta hero runs logged yet.</td></tr>`;
         }
 
+async function safeFetchJson(url, options) {
+    const res = await fetch(url, options);
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+        throw new Error(`${url} returned HTTP ${res.status} (HTML instead of JSON)`);
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data.error || data));
+    return data;
+}
 
 
         switchMode("random");
