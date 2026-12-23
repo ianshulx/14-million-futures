@@ -31,7 +31,7 @@ ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
         "ALLOWED_HOSTS",
-        "127.0.0.1,localhost,.onrender.com",
+        "127.0.0.1,localhost,.onrender.com,one4-million-futures.onrender.com",
     ).split(",")
     if h.strip()
 ]
