@@ -1,0 +1,719 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14M FUTURES — Time Stone Tactical Simulator</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'logo.png' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --hero: #00ff7f; --villain: #ff2a5f; --dark: #020805; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0,255,127,.13), transparent 42%),
+                linear-gradient(rgba(0,255,127,.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,127,.028) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+        .font-hud { font-family: 'Orbitron', sans-serif; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        .num { font-variant-numeric: tabular-nums; }
+        .panel {
+            background: rgba(4,15,10,.84);
+            border: 1px solid rgba(0,255,127,.18);
+            border-radius: 1rem;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(0,255,127,.07);
+        }
+        .title { font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #a7f3d0; }
+        .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(167,243,208,.6); }
+        .glow-hero { text-shadow: 0 0 18px rgba(0,255,127,.55); }
+        .glow-villain { text-shadow: 0 0 18px rgba(255,42,95,.5); }
+        .verdict {
+            background:
+                linear-gradient(100deg, rgba(0,255,127,.11), transparent 38%, transparent 62%, rgba(255,42,95,.11)),
+                rgba(4,15,10,.9);
+        }
+        .btn-timestone { background: linear-gradient(135deg, #00ff7f, #05c46b); box-shadow: 0 0 20px rgba(0,255,127,.4); color: #02120a; }
+        .btn-timestone:hover { filter: brightness(1.1); }
+        .btn-timestone:disabled { opacity: .6; cursor: wait; }
+        @keyframes spin-slow { to { transform: rotate(360deg); } }
+        .mandala-spin { animation: spin-slow 45s linear infinite; }
+        .logo-glow { filter: drop-shadow(0 0 10px rgba(0,255,127,.65)); }
+        @media (prefers-reduced-motion: reduce) { .mandala-spin { animation: none; } }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,255,127,.28); border-radius: 999px; }
+    </style>
+</head>
+<body class="text-emerald-50 min-h-screen selection:bg-[#00ff7f]/30">
+
+    <nav class="sticky top-0 z-20 border-b border-[#00ff7f]/25 bg-[#020805]/90 backdrop-blur-md px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <img src="{% static 'logo.png' %}" alt="14M Futures Emblem" class="w-10 h-10 mandala-spin logo-glow">
+                <div>
+                    <span class="font-hud text-base font-black tracking-widest text-[#00ff7f] glow-hero">14M FUTURES</span>
+                    <p class="label">Time Stone Engine</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-2 label !text-[#00ff7f] bg-[#00ff7f]/10 border border-[#00ff7f]/35 px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff7f] animate-pulse"></span> Sanctum Online
+                </span>
+                <span id="total-sims-badge" class="font-mono-tech text-[11px] text-emerald-200 bg-emerald-950/70 border border-[#00ff7f]/30 px-3 py-1 rounded-full">0 Futures Logged</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+
+
+                <!-- Main View Switcher -->
+        <div class="flex items-center gap-2 border-b border-[#00ff7f]/15 pb-3">
+            <button id="view-btn-sim" onclick="switchMainView('sim')"
+                class="px-4 py-2 rounded-lg text-xs font-hud tracking-widest uppercase border bg-[#00ff7f]/20 text-[#00ff7f] border-[#00ff7f]/50 cursor-pointer transition">
+                Battle Simulator
+            </button>
+            <button id="view-btn-analytics" onclick="switchMainView('analytics')"
+                class="px-4 py-2 rounded-lg text-xs font-hud tracking-widest uppercase border border-transparent text-emerald-300/60 hover:text-[#00ff7f] cursor-pointer transition">
+                Multiverse Analytics
+            </button>
+        </div>
+
+        <div id="view-simulator" class="space-y-5">
+            <!-- (Keep your existing Control Deck, empty-state, result-section, and Archive here) -->
+        </div>
+
+
+        <!-- Control Deck -->
+
+
+        <section class="panel p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex bg-[#010503] p-1 rounded-xl border border-[#00ff7f]/25">
+                    <button id="tab-random" onclick="switchMode('random')">Random Scan</button>
+                    <button id="tab-manual" onclick="switchMode('manual')">Manual Draft</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div id="random-controls" class="flex flex-wrap items-center gap-3">
+                        <label class="flex items-center gap-2 label !text-[#00ff7f]">Heroes
+                            <select id="n-heroes" class="bg-[#010503] border border-[#00ff7f]/35 rounded-lg px-2 py-2 text-xs text-emerald-100">
+                                <option value="">Random</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+                            </select>
+                        </label>
+                        <label class="flex items-center gap-2 label !text-[#ff2a5f]">Villains
+                            <select id="n-villains" class="bg-[#010503] border border-[#ff2a5f]/35 rounded-lg px-2 py-2 text-xs text-rose-100">
+                                <option value="">Random</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="flex items-center gap-2 label">Iterations
+                        <select id="iterations" class="bg-[#010503] border border-[#00ff7f]/25 rounded-lg px-2 py-2 text-xs font-bold text-[#00ff7f]">
+                            <option value="500">500</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="10000">10,000</option>
+                        </select>
+                    </label>
+                    <button id="run-btn" onclick="runSimulation()" class="btn-timestone font-hud font-bold uppercase tracking-widest text-xs px-5 py-2.5 rounded-lg active:scale-[0.98] cursor-pointer">Look Into Futures</button>
+                </div>
+            </div>
+
+            <div id="manual-controls" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-[#010503]/90 border border-[#00ff7f]/35 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2.5 gap-2">
+                        <span class="title !text-[#00ff7f]">Heroes (<span id="selected-heroes-count">0</span>/6)</span>
+                        <input id="search-heroes" oninput="renderRosterPickers()" type="text" placeholder="Search heroes..." class="min-w-0 bg-[#020b06] border border-[#00ff7f]/25 rounded-md px-2.5 py-1 text-[11px]">
+                    </div>
+                    <div id="hero-picker-list" class="max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+                </div>
+                <div class="bg-[#010503]/90 border border-[#ff2a5f]/35 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2.5 gap-2">
+                        <span class="title !text-[#ff2a5f]">Villains (<span id="selected-villains-count">0</span>/6)</span>
+                        <input id="search-villains" oninput="renderRosterPickers()" type="text" placeholder="Search villains..." class="min-w-0 bg-[#020b06] border border-[#ff2a5f]/25 rounded-md px-2.5 py-1 text-[11px]">
+                    </div>
+                    <div id="villain-picker-list" class="max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+                </div>
+            </div>
+
+            <p id="error-msg" role="alert" class="hidden font-mono-tech text-[#ff2a5f] text-xs bg-[#ff2a5f]/10 border border-[#ff2a5f]/35 rounded-lg px-3 py-2"></p>
+        </section>
+
+        <section id="empty-state" class="panel !border-dashed p-12 text-center space-y-4">
+            <img src="{% static 'logo.png' %}" alt="" class="w-24 h-24 mx-auto mandala-spin logo-glow">
+            <h2 class="font-hud text-xl tracking-[0.18em] text-[#00ff7f] glow-hero uppercase">14,000,605 Possibilities</h2>
+            <p class="text-emerald-200/70 text-sm max-w-md mx-auto">Configure a battle in <b class="text-[#00ff7f]">Random Scan</b> or draft your squad in <b class="text-[#00ff7f]">Manual Draft</b> to open the Eye of Agamotto.</p>
+        </section>
+
+        <div id="result-section" class="hidden space-y-5">
+
+            <!-- 1. Verdict: win ratio + names -->
+            <section class="panel verdict p-5 sm:p-6">
+                <div class="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] gap-x-6 gap-y-4 items-start">
+                    <div class="min-w-0">
+                        <p class="label !text-[#00ff7f]">Hero Victory</p>
+                        <p id="kpi-hero-win" class="font-hud num text-4xl sm:text-6xl font-black text-[#00ff7f] glow-hero mt-1">--%</p>
+                        <p id="kpi-hero-score" class="font-mono-tech text-[11px] text-emerald-300/70 mt-1">Avg Score: --</p>
+                        <div id="hero-chips" class="flex flex-wrap gap-1.5 mt-3"></div>
+                    </div>
+                    <div class="order-last md:order-none col-span-2 md:col-span-1 text-center md:px-6 md:border-x border-[#00ff7f]/15 self-stretch flex flex-col justify-center">
+                        <p id="verdict-label" class="title">--</p>
+                        <p id="kpi-ratio" class="font-hud num text-2xl font-black mt-2">--</p>
+                        <p class="label mt-1">Win ratio H : V</p>
+                        <p id="kpi-draw" class="font-mono-tech text-[11px] text-amber-300 mt-1"></p>
+                    </div>
+                    <div class="min-w-0 text-right">
+                        <p class="label !text-[#ff2a5f]">Villain Victory</p>
+                        <p id="kpi-villain-win" class="font-hud num text-4xl sm:text-6xl font-black text-[#ff2a5f] glow-villain mt-1">--%</p>
+                        <p id="kpi-villain-score" class="font-mono-tech text-[11px] text-rose-200/70 mt-1">Avg Score: --</p>
+                        <div id="villain-chips" class="flex flex-wrap justify-end gap-1.5 mt-3"></div>
+                    </div>
+                </div>
+                <div class="flex h-3 rounded-full overflow-hidden bg-amber-400/70 mt-5">
+                    <div id="bar-hero" class="bg-[#00ff7f] transition-all duration-700"></div>
+                    <div class="flex-1"></div>
+                    <div id="bar-villain" class="bg-[#ff2a5f] transition-all duration-700"></div>
+                </div>
+            </section>
+
+            <!-- 2. Graph + key conditions -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="panel lg:col-span-2 p-4">
+                    <h3 class="title mb-3">Score Distribution</h3>
+                    <img id="battle-chart" src="" alt="Battle score distribution chart" class="w-full rounded-lg border border-[#00ff7f]/25">
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 content-start">
+                    <div class="panel p-4">
+                        <p class="label">Score Margin</p>
+                        <p id="kpi-margin" class="font-hud num text-2xl font-black mt-1">--</p>
+                    </div>
+                    <div class="panel p-4">
+                        <p class="label !text-amber-300">Betrayal Index</p>
+                        <p id="kpi-betrayal" class="font-hud num text-2xl font-black text-amber-400 mt-1">--%</p>
+                        <p class="text-[11px] text-emerald-200/50">Internal rivalry factor</p>
+                    </div>
+                    <div class="panel p-4 col-span-2 lg:col-span-1">
+                        <p class="label">Sector &amp; Conditions</p>
+                        <p id="kpi-location" class="font-hud text-sm font-bold mt-1">--</p>
+                        <p id="kpi-conditions-sub" class="font-mono-tech text-[11px] text-emerald-300/60 mt-1">--</p>
+                    </div>
+                    <div id="compare-card" class="hidden panel p-4 col-span-2 lg:col-span-1">
+                        <p class="label">Hero Win vs Previous Run</p>
+                        <p class="font-hud num text-lg font-bold mt-1"><span id="prev-win" class="text-emerald-100/50">--%</span> → <span id="curr-win" class="text-[#00ff7f]">--%</span> <span id="delta-win" class="text-xs">--</span></p>
+                        <p id="prev-teams" class="font-mono-tech text-[10px] text-emerald-300/50 mt-2"></p>
+                        <p id="curr-teams" class="hidden"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Why + team totals -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="panel p-5">
+                    <h3 class="title mb-3">Outcome Drivers</h3>
+                    <ul id="reasons-list" class="space-y-2.5 text-xs text-emerald-100/85 leading-relaxed"></ul>
+                </div>
+                <div class="panel lg:col-span-2 p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="title">Team Power Comparison</h3>
+                        <p class="label"><span class="text-[#00ff7f]">■ Heroes</span> &nbsp;<span class="text-[#ff2a5f]">■ Villains</span></p>
+                    </div>
+                    <div id="team-stats-bars" class="divide-y divide-emerald-950"></div>
+                </div>
+            </section>
+
+            <!-- 4. Per-character stats -->
+            <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                <div class="panel p-5">
+                    <h3 class="title !text-[#00ff7f] mb-3">Hero Unit Stats</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full font-mono-tech num text-[11px] text-right">
+                            <thead class="label border-b border-[#00ff7f]/20"><tr><th class="py-2 text-left">Unit</th><th class="px-1">PWR</th><th class="px-1">STR</th><th class="px-1">SPD</th><th class="px-1">INT</th><th class="px-1">DUR</th><th class="px-1">CMB</th><th class="px-1">STM</th></tr></thead>
+                            <tbody id="hero-stats-table" class="divide-y divide-emerald-950"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel p-5">
+                    <h3 class="title !text-[#ff2a5f] mb-3">Villain Unit Stats</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full font-mono-tech num text-[11px] text-right">
+                            <thead class="label border-b border-[#ff2a5f]/20"><tr><th class="py-2 text-left">Unit</th><th class="px-1">PWR</th><th class="px-1">STR</th><th class="px-1">SPD</th><th class="px-1">INT</th><th class="px-1">DUR</th><th class="px-1">CMB</th><th class="px-1">STM</th></tr></thead>
+                            <tbody id="villain-stats-table" class="divide-y divide-rose-950/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel p-5">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <h2 class="title">Sacred Timeline Archive</h2>
+                <span id="avg-win-badge" class="font-mono-tech text-[11px] text-[#00ff7f]">Overall Hero Win Avg: --%</span>
+            </div>
+            <div class="overflow-x-auto max-h-96">
+                <table class="w-full text-left font-mono-tech num text-xs">
+                    <thead class="label border-b border-[#00ff7f]/20"><tr><th class="py-2 pr-4">Log</th><th class="pr-4">Heroes</th><th class="pr-4">Villains</th><th class="pr-4">Sector</th><th class="pr-4 text-right">Hero Win %</th><th class="text-right">Avg Scores</th></tr></thead>
+                    <tbody id="history-body" class="divide-y divide-emerald-950/80"></tbody>
+                </table>
+            </div>
+                    <!-- Multiverse Analytics View -->
+        <div id="view-analytics" class="hidden space-y-5">
+            <section class="panel p-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="title !text-[#00ff7f]">Multiverse Intelligence Hub</h2>
+                    <p class="font-mono-tech text-[11px] text-emerald-300/60 mt-1">
+                        Live pandas + matplotlib analysis across <span id="an-total-runs" class="text-[#00ff7f] font-bold">0</span> logged timelines
+                    </p>
+                </div>
+                <button onclick="loadAnalytics()" class="px-4 py-2 rounded-lg text-xs font-hud uppercase tracking-wider border border-[#00ff7f]/40 text-[#00ff7f] bg-[#00ff7f]/10 hover:bg-[#00ff7f]/20 cursor-pointer transition">
+                    Refresh Intel
+                </button>
+            </section>
+
+            <div id="an-empty" class="hidden panel !border-dashed p-10 text-center">
+                <p class="font-hud text-sm text-[#00ff7f] uppercase tracking-widest">No Timelines Logged Yet</p>
+                <p class="text-xs text-emerald-200/60 mt-2">Run a few simulations in <b>Battle Simulator</b> to unlock heatmaps, synergy duos, and threat rankings.</p>
+            </div>
+
+            <div id="an-content" class="space-y-5">
+                <!-- Row 1: Heatmap + Closest Call -->
+                <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="panel lg:col-span-2 p-4">
+                        <h3 class="title mb-3">Location × Preparation Heatmap</h3>
+                        <img id="an-heatmap" src="" alt="Environmental win rate heatmap" class="hidden w-full rounded-lg border border-[#00ff7f]/25">
+                        <p id="an-heatmap-empty" class="font-mono-tech text-xs text-emerald-300/50 py-8 text-center">Need more varied battle conditions to render heatmap.</p>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="panel p-5">
+                            <h3 class="title !text-amber-300 mb-3">Closest Call (Clutch Factor)</h3>
+                            <div id="an-closest" class="font-mono-tech text-xs text-emerald-100/80">--</div>
+                        </div>
+                        <div class="panel p-5">
+                            <h3 class="title !text-[#ff2a5f] mb-3">Villain Size Drop-Off (1–6)</h3>
+                            <div id="an-dropoff" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Row 2: Synergy Duos + Threat Ranking -->
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="panel p-5">
+                        <h3 class="title !text-[#00ff7f] mb-3">Infinity Synergy Duos (Top Hero Pairs)</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full font-mono-tech num text-xs text-left">
+                                <thead class="label border-b border-[#00ff7f]/20">
+                                    <tr><th class="py-2">Hero Duo</th><th class="text-right px-2">Matches</th><th class="text-right">Hero Win %</th></tr>
+                                </thead>
+                                <tbody id="an-duos" class="divide-y divide-emerald-950"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel p-5">
+                        <h3 class="title !text-[#ff2a5f] mb-3">Threat Ranking & Chaos Index</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full font-mono-tech num text-xs text-left">
+                                <thead class="label border-b border-[#ff2a5f]/20">
+                                    <tr><th class="py-2">Villain</th><th class="text-right px-2">PWR</th><th class="text-right px-2">Runs</th><th class="text-right">Villain Win %</th></tr>
+                                </thead>
+                                <tbody id="an-chaos" class="divide-y divide-rose-950/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Row 3: Underrated Heroes -->
+                <section class="panel p-5">
+                    <h3 class="title !text-[#00ff7f] mb-3">Underrated Low-Tier Heroes (Delta / Beta)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full font-mono-tech num text-xs text-left">
+                            <thead class="label border-b border-[#00ff7f]/20">
+                                <tr><th class="py-2">Hero</th><th class="text-right px-2">Power</th><th class="text-right px-2">Appearances</th><th class="text-right">Hero Win %</th></tr>
+                            </thead>
+                            <tbody id="an-underrated" class="divide-y divide-emerald-950"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        </section>
+    </main>
+
+    <script>
+        let currentMode = "random";
+        let rosterData = { heroes: [], villains: [] };
+        const selectedHeroes = new Set();
+        const selectedVillains = new Set();
+        let previousRun = null;
+        let currentRun = null;
+
+        const $ = id => document.getElementById(id);
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const isRandom = mode === "random";
+            $("random-controls").classList.toggle("hidden", !isRandom);
+            $("manual-controls").classList.toggle("hidden", isRandom);
+            const base = "px-4 py-1.5 rounded-lg text-xs font-hud tracking-wider uppercase border transition cursor-pointer ";
+            const on = "bg-[#00ff7f]/20 text-[#00ff7f] border-[#00ff7f]/50";
+            const off = "border-transparent text-emerald-300/60 hover:text-[#00ff7f]";
+            $("tab-random").className = base + (isRandom ? on : off);
+            $("tab-manual").className = base + (isRandom ? off : on);
+        }
+
+        async function loadRoster() {
+            const res = await fetch("/api/roster/");
+            if (!res.ok) return;
+            rosterData = await res.json();
+            renderRosterPickers();
+        }
+
+        function togglePick(side, name) {
+            const set = side === "hero" ? selectedHeroes : selectedVillains;
+            if (set.has(name)) set.delete(name);
+            else if (set.size < 6) set.add(name);
+            renderRosterPickers();
+        }
+
+        function pickerHTML(list, side, selected, query) {
+            const hero = side === "hero";
+            const activeCls = hero ? "bg-[#00ff7f]/20 border-[#00ff7f] text-[#00ff7f]" : "bg-[#ff2a5f]/20 border-[#ff2a5f] text-rose-200";
+            const idleCls = hero ? "bg-[#020b06] border-emerald-950 hover:border-[#00ff7f]/50" : "bg-[#020b06] border-rose-950/60 hover:border-[#ff2a5f]/50";
+            return list
+                .filter(c => c.name.toLowerCase().includes(query))
+                .map(c => `
+                    <button onclick="togglePick('${side}', '${c.name.replace(/'/g, "\\'")}')"
+                        class="w-full text-left px-3 py-2 rounded-lg text-xs border transition flex justify-between items-center gap-2 cursor-pointer ${selected.has(c.name) ? activeCls : idleCls}">
+                        <span><strong>${c.name}</strong> <span class="opacity-50 text-[10px]">[${c.level} • ${c.attack_type}]</span></span>
+                        <span class="text-[10px] font-mono-tech whitespace-nowrap">PWR ${c.power.toLocaleString()}</span>
+                    </button>`).join("");
+        }
+
+        function renderRosterPickers() {
+            $("selected-heroes-count").textContent = selectedHeroes.size;
+            $("selected-villains-count").textContent = selectedVillains.size;
+            $("hero-picker-list").innerHTML = pickerHTML(rosterData.heroes, "hero", selectedHeroes, $("search-heroes").value.toLowerCase());
+            $("villain-picker-list").innerHTML = pickerHTML(rosterData.villains, "villain", selectedVillains, $("search-villains").value.toLowerCase());
+        }
+
+        async function runSimulation() {
+            const btn = $("run-btn");
+            const err = $("error-msg");
+            err.classList.add("hidden");
+
+            const iterations = parseInt($("iterations").value, 10);
+            let url = "/api/simulate/random/";
+            let body = { iterations };
+
+            if (currentMode === "random") {
+                const nHeroes = $("n-heroes").value;
+                const nVillains = $("n-villains").value;
+                if (nHeroes) body.n_heroes = parseInt(nHeroes, 10);
+                if (nVillains) body.n_villains = parseInt(nVillains, 10);
+            } else {
+                if (!selectedHeroes.size || !selectedVillains.size) {
+                    err.textContent = "ERROR: Draft at least 1 Hero and 1 Villain before opening the Eye of Agamotto.";
+                    err.classList.remove("hidden");
+                    return;
+                }
+                url = "/api/simulate/custom/";
+                body = { heroes: [...selectedHeroes], villains: [...selectedVillains], iterations };
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Scanning...";
+
+            try {
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(JSON.stringify(data.error || data));
+                previousRun = currentRun;
+                currentRun = data;
+                renderResult(data);
+                await loadHistory();
+            } catch (e) {
+                err.textContent = e.message;
+                err.classList.remove("hidden");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Look Into Futures";
+            }
+        }
+
+        const chip = cls => name => `<span class="border px-2.5 py-1 rounded-md text-xs font-semibold ${cls}">${name}</span>`;
+
+        function renderResult(d) {
+            $("empty-state").classList.add("hidden");
+            $("result-section").classList.remove("hidden");
+
+            const h = d.hero_win_rate;
+            const v = d.villain_win_rate;
+            $("kpi-hero-win").textContent = `${h.toFixed(1)}%`;
+            $("kpi-villain-win").textContent = `${v.toFixed(1)}%`;
+            $("kpi-hero-score").textContent = `Avg Score: ${d.avg_hero_score}`;
+            $("kpi-villain-score").textContent = `Avg Score: ${d.avg_villain_score}`;
+            $("bar-hero").style.width = `${h}%`;
+            $("bar-villain").style.width = `${v}%`;
+
+            const even = Math.abs(h - v) < 0.05;
+            $("verdict-label").textContent = even ? "Dead Heat" : (h > v ? "Heroes Favoured" : "Villains Favoured");
+            $("verdict-label").style.color = even ? "#fbbf24" : (h > v ? "#00ff7f" : "#ff2a5f");
+            $("kpi-ratio").textContent = h && v
+                ? (h >= v ? `${(h / v).toFixed(2)} : 1` : `1 : ${(v / h).toFixed(2)}`)
+                : (h ? "1 : 0" : (v ? "0 : 1" : "--"));
+            const draw = 100 - h - v;
+            $("kpi-draw").textContent = draw >= 0.05 ? `Draws ${draw.toFixed(1)}%` : "";
+
+            const margin = Number(d.avg_hero_score) - Number(d.avg_villain_score);
+            $("kpi-margin").textContent = `${margin > 0 ? "+" : ""}${margin.toFixed(1)} ${margin > 0 ? "H" : (margin < 0 ? "V" : "")}`;
+            $("kpi-margin").style.color = margin >= 0 ? "#00ff7f" : "#ff2a5f";
+            $("kpi-betrayal").textContent = `${d.betrayal_rate.toFixed(1)}%`;
+
+            const c = d.conditions || {};
+            $("kpi-location").textContent = `${c.location || "City"} (Earth-${c.universe || "616"})`;
+            $("kpi-conditions-sub").textContent = `${c.preparation || "No Prep"} • ${c.surprise || "Standard"}`;
+
+            $("hero-chips").innerHTML = d.heroes.map(chip("bg-[#00ff7f]/10 text-[#00ff7f] border-[#00ff7f]/45")).join("");
+            $("villain-chips").innerHTML = d.villains.map(chip("bg-[#ff2a5f]/15 text-rose-200 border-[#ff2a5f]/45")).join("");
+
+            $("reasons-list").innerHTML = d.reasons
+                .map(r => `<li class="flex gap-2"><span class="text-[#00ff7f] font-bold">▸</span><span>${r}</span></li>`).join("");
+
+            $("battle-chart").src = `data:image/png;base64,${d.chart_base64}`;
+
+            if (d.hero_stats && d.villain_stats) renderStats(d);
+
+            if (previousRun) {
+                const delta = h - previousRun.hero_win_rate;
+                $("compare-card").classList.remove("hidden");
+                $("prev-win").textContent = `${previousRun.hero_win_rate.toFixed(1)}%`;
+                $("curr-win").textContent = `${h.toFixed(1)}%`;
+                $("delta-win").textContent = `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta).toFixed(1)} pts`;
+                $("delta-win").style.color = delta >= 0 ? "#00ff7f" : "#ff2a5f";
+                $("prev-teams").textContent = `Previous: ${previousRun.heroes.join(", ")} vs ${previousRun.villains.join(", ")}`;
+                $("curr-teams").textContent = `${d.heroes.join(", ")} vs ${d.villains.join(", ")}`;
+            }
+        }
+
+        function renderStats(d) {
+            const labels = [["power", "Total Power"], ["strength", "Strength"], ["speed", "Speed"], ["intelligence", "Intelligence"], ["durability", "Durability"], ["combat_skill", "Combat Skill"], ["stamina", "Stamina"]];
+
+            // Mirrored bars on one shared scale per row, so lengths compare directly
+            $("team-stats-bars").innerHTML = labels.map(([key, label]) => {
+                const a = d.hero_stats.totals[key] || 0;
+                const b = d.villain_stats.totals[key] || 0;
+                const max = Math.max(a, b, 1);
+                const diff = a - b;
+                return `
+                    <div class="grid grid-cols-[3.5rem_1fr_6.5rem_1fr_3.5rem] items-center gap-2 py-2.5 font-mono-tech num text-xs">
+                        <span class="text-right font-bold text-[#00ff7f]">${a.toLocaleString()}</span>
+                        <div class="h-2 rounded-full bg-emerald-950/70 flex justify-end overflow-hidden"><div class="bg-[#00ff7f] h-full" style="width:${a / max * 100}%"></div></div>
+                        <span class="text-center">
+                            <span class="block label">${label}</span>
+                            <span class="text-[10px] ${diff > 0 ? "text-[#00ff7f]" : (diff < 0 ? "text-[#ff2a5f]" : "text-amber-300")}">${diff === 0 ? "EVEN" : `+${Math.abs(diff).toLocaleString()} ${diff > 0 ? "H" : "V"}`}</span>
+                        </span>
+                        <div class="h-2 rounded-full bg-emerald-950/70 overflow-hidden"><div class="bg-[#ff2a5f] h-full" style="width:${b / max * 100}%"></div></div>
+                        <span class="font-bold text-[#ff2a5f]">${b.toLocaleString()}</span>
+                    </div>`;
+            }).join("");
+
+            const rows = (members, color, fill) => {
+                const sorted = [...members].sort((x, y) => y.power - x.power);
+                const total = sorted.reduce((s, m) => s + m.power, 0) || 1;
+                const best = {};
+                labels.forEach(([k]) => best[k] = Math.max(...sorted.map(m => m[k])));
+                return sorted.map(m => {
+                    const share = (m.power / total * 100).toFixed(1);
+                    return `
+                        <tr class="hover:bg-white/5">
+                            <td class="py-2.5 pr-2 text-left">
+                                <span class="font-semibold ${color}">${m.name}</span>
+                                <span class="block text-[9px] text-emerald-200/50 uppercase">${m.level} • ${m.attack_type} • ${share}% of team power</span>
+                                <span class="block h-1 mt-1 rounded-full bg-white/5"><span class="block h-1 rounded-full ${fill}" style="width:${share}%"></span></span>
+                            </td>
+                            ${labels.map(([k]) => `<td class="px-1 ${m[k] === best[k] ? "text-amber-300 font-bold" : ""}">${m[k].toLocaleString()}</td>`).join("")}
+                        </tr>`;
+                }).join("");
+            };
+
+            $("hero-stats-table").innerHTML = rows(d.hero_stats.members, "text-[#00ff7f]", "bg-[#00ff7f]");
+            $("villain-stats-table").innerHTML = rows(d.villain_stats.members, "text-[#ff2a5f]", "bg-[#ff2a5f]");
+        }
+
+        async function loadHistory() {
+            const res = await fetch("/api/history/");
+            if (!res.ok) return;
+            const data = await res.json();
+
+            $("total-sims-badge").textContent = `${data.total_simulations} Futures Logged`;
+            $("avg-win-badge").textContent = `Overall Hero Win Avg: ${data.avg_hero_win_rate}%`;
+
+            if (!data.recent.length) {
+                $("history-body").innerHTML = `<tr><td colspan="6" class="py-4 text-center text-emerald-500/50">No timelines archived yet.</td></tr>`;
+                return;
+            }
+
+            $("history-body").innerHTML = data.recent.map(r => `
+                <tr class="hover:bg-[#00ff7f]/5">
+                    <td class="py-2.5 pr-4 text-emerald-500/60">#${r.id}</td>
+                    <td class="pr-4 text-[#00ff7f]">${r.heroes.join(", ")}</td>
+                    <td class="pr-4 text-[#ff2a5f]">${r.villains.join(", ")}</td>
+                    <td class="pr-4">${(r.conditions && r.conditions.location) || "—"}</td>
+                    <td class="pr-4 text-right font-bold ${r.hero_win_rate >= 50 ? "text-[#00ff7f]" : "text-[#ff2a5f]"}">${r.hero_win_rate.toFixed(1)}%</td>
+                    <td class="text-right text-emerald-300/60">${r.avg_hero_score} vs ${r.avg_villain_score}</td>
+                </tr>`).join("");
+        }
+
+                function normalizeText(str) {
+            return (str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+
+        async function loadRoster() {
+            try {
+                const res = await fetch("/api/roster/");
+                if (!res.ok) {
+                    throw new Error(`Failed to load /api/roster/ (HTTP ${res.status})`);
+                }
+                rosterData = await res.json();
+                renderRosterPickers();
+            } catch (e) {
+                const err = $("error-msg");
+                err.textContent = `Roster Load Error: ${e.message}`;
+                err.classList.remove("hidden");
+            }
+        }
+
+        function pickerHTML(list, side, selected, query) {
+            const hero = side === "hero";
+            const activeCls = hero
+                ? "bg-[#00ff7f]/20 border-[#00ff7f] text-[#00ff7f]"
+                : "bg-[#ff2a5f]/20 border-[#ff2a5f] text-rose-200";
+            const idleCls = hero
+                ? "bg-[#020b06] border-emerald-950 hover:border-[#00ff7f]/50"
+                : "bg-[#020b06] border-rose-950/60 hover:border-[#ff2a5f]/50";
+
+            const q = normalizeText(query);
+            const matches = list.filter(c => normalizeText(c.name).includes(q));
+
+            if (!list.length) {
+                return `<p class="font-mono-tech text-[11px] text-amber-300/70 py-3 text-center">Roster empty — check /api/roster/</p>`;
+            }
+            if (!matches.length) {
+                return `<p class="font-mono-tech text-[11px] text-emerald-300/50 py-3 text-center">No match for "${query}"</p>`;
+            }
+
+            return matches.map(c => `
+                <button onclick="togglePick('${side}', '${c.name.replace(/'/g, "\\'")}')"
+                    class="w-full text-left px-3 py-2 rounded-lg text-xs border transition flex justify-between items-center gap-2 cursor-pointer ${selected.has(c.name) ? activeCls : idleCls}">
+                    <span><strong>${c.name}</strong> <span class="opacity-50 text-[10px]">[${c.level} • ${c.attack_type}]</span></span>
+                    <span class="text-[10px] font-mono-tech whitespace-nowrap">PWR ${c.power.toLocaleString()}</span>
+                </button>`).join("");
+        }
+
+        function renderRosterPickers() {
+            $("selected-heroes-count").textContent = selectedHeroes.size;
+            $("selected-villains-count").textContent = selectedVillains.size;
+            $("hero-picker-list").innerHTML = pickerHTML(rosterData.heroes, "hero", selectedHeroes, $("search-heroes").value.trim());
+            $("villain-picker-list").innerHTML = pickerHTML(rosterData.villains, "villain", selectedVillains, $("search-villains").value.trim());
+        }
+
+                function switchMainView(view) {
+            const isSim = view === "sim";
+            $("view-simulator").classList.toggle("hidden", !isSim);
+            $("view-analytics").classList.toggle("hidden", isSim);
+            const base = "px-4 py-2 rounded-lg text-xs font-hud tracking-widest uppercase border cursor-pointer transition ";
+            const on = "bg-[#00ff7f]/20 text-[#00ff7f] border-[#00ff7f]/50";
+            const off = "border-transparent text-emerald-300/60 hover:text-[#00ff7f]";
+            $("view-btn-sim").className = base + (isSim ? on : off);
+            $("view-btn-analytics").className = base + (isSim ? off : on);
+            if (!isSim) loadAnalytics();
+        }
+
+        async function loadAnalytics() {
+            const res = await fetch("/api/analytics/");
+            if (!res.ok) return;
+            const d = await res.json();
+
+            $("an-total-runs").textContent = d.total_runs || 0;
+            const hasData = d.total_runs > 0;
+            $("an-empty").classList.toggle("hidden", hasData);
+            $("an-content").classList.toggle("hidden", !hasData);
+            if (!hasData) return;
+
+            // Heatmap
+            if (d.heatmap_base64) {
+                $("an-heatmap").src = `data:image/png;base64,${d.heatmap_base64}`;
+                $("an-heatmap").classList.remove("hidden");
+                $("an-heatmap-empty").classList.add("hidden");
+            } else {
+                $("an-heatmap").classList.add("hidden");
+                $("an-heatmap-empty").classList.remove("hidden");
+            }
+
+            // Closest Call
+            const cc = d.clutch_moments && d.clutch_moments.closest_call;
+            $("an-closest").innerHTML = cc
+                ? `<p class="font-hud text-2xl font-black text-amber-300">${cc.hero_win_rate.toFixed(1)}% <span class="text-xs font-mono-tech text-emerald-200/60">Hero Win</span></p>
+                   <p class="mt-2 text-[#00ff7f]">${cc.heroes.join(", ")}</p>
+                   <p class="text-emerald-200/50 my-0.5">vs</p>
+                   <p class="text-[#ff2a5f]">${cc.villains.join(", ")}</p>
+                   <p class="text-[10px] text-emerald-300/50 mt-2">Log #${cc.id} • ${cc.location}</p>`
+                : "No close calls yet.";
+
+            // Villain Size Drop-Off
+            $("an-dropoff").innerHTML = (d.villain_dropoff || []).map(r => `
+                <div>
+                    <div class="flex justify-between font-mono-tech text-[11px] mb-1">
+                        <span>${r.villain_count} Villain${r.villain_count > 1 ? "s" : ""} <span class="opacity-50">(${r.runs} runs)</span></span>
+                        <span class="${r.avg_hero_win_rate >= 50 ? "text-[#00ff7f]" : "text-[#ff2a5f]"} font-bold">${r.avg_hero_win_rate.toFixed(1)}%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-emerald-950/80 overflow-hidden">
+                        <div class="h-full ${r.avg_hero_win_rate >= 50 ? "bg-[#00ff7f]" : "bg-[#ff2a5f]"}" style="width:${r.avg_hero_win_rate}%"></div>
+                    </div>
+                </div>`).join("");
+
+            // Synergy Duos
+            $("an-duos").innerHTML = (d.synergy_duos || []).length
+                ? d.synergy_duos.map(r => `
+                    <tr class="hover:bg-[#00ff7f]/5">
+                        <td class="py-2 text-[#00ff7f]">${r.duo}</td>
+                        <td class="text-right px-2 text-emerald-200/60">${r.matches}</td>
+                        <td class="text-right font-bold">${r.avg_hero_win_rate.toFixed(1)}%</td>
+                    </tr>`).join("")
+                : `<tr><td colspan="3" class="py-4 text-center text-emerald-300/50">No duo data yet.</td></tr>`;
+
+            // Threat Ranking & Chaos Index
+            $("an-chaos").innerHTML = (d.chaos_index || []).map(r => `
+                <tr class="hover:bg-[#ff2a5f]/5">
+                    <td class="py-2 text-[#ff2a5f]">${r.villain}</td>
+                    <td class="text-right px-2 text-emerald-200/70">${r.power.toLocaleString()}</td>
+                    <td class="text-right px-2 text-emerald-200/60">${r.appearances}</td>
+                    <td class="text-right font-bold">${r.villain_win_rate.toFixed(1)}%</td>
+                </tr>`).join("");
+
+            // Underrated Heroes
+            $("an-underrated").innerHTML = (d.underrated_heroes || []).length
+                ? d.underrated_heroes.map(r => `
+                    <tr class="hover:bg-[#00ff7f]/5">
+                        <td class="py-2 text-[#00ff7f]">${r.hero}</td>
+                        <td class="text-right px-2 text-emerald-200/70">${r.power.toLocaleString()}</td>
+                        <td class="text-right px-2 text-emerald-200/60">${r.appearances}</td>
+                        <td class="text-right font-bold">${r.avg_hero_win_rate.toFixed(1)}%</td>
+                    </tr>`).join("")
+                : `<tr><td colspan="4" class="py-4 text-center text-emerald-300/50">No Delta/Beta hero runs logged yet.</td></tr>`;
+        }
+
+
+
+        switchMode("random");
+        loadRoster();
+        loadHistory();
+    </script>
+</body>
+</html>

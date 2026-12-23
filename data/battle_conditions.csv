@@ -1,0 +1,20 @@
+parameter,option,attack_type_affected,modifier_percent,notes
+universe,616,All,0,Standard rules
+universe,29929,Tech,10,Infinity Ultron's home universe
+location,City,Physical,0,Neutral ground
+location,City,Tech,10,Power and equipment available
+location,Space,Cosmic,15,
+location,Space,Physical,-10,
+location,Mystic Realm,Magic,15,
+location,Mystic Realm,Tech,-15,
+location,Mindscape,Psychic,15,
+location,Mindscape,Physical,-15,
+location,Wilderness,Physical,10,
+location,Wilderness,Tech,-5,
+preparation,Heroes prepared,All,10,Heroes only
+preparation,Villains prepared,All,10,Villains only
+preparation,Neither,All,0,
+surprise,Heroes attack first,All,5,"Heroes, first round only"
+surprise,Villains attack first,All,5,"Villains, first round only"
+surprise,Speed decides,All,0,Speed decides
+luck,Random roll,All,-10 to 10,New roll for each side in each battle

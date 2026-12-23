@@ -1,0 +1,123 @@
+villain_name,gender,team_name,earth_number,level,power,strength,speed,intelligence,durability,combat_skill,stamina,attack_type,resistance,weakness,special_ability,range,role,is_leader,teamwork_bonus,rivals
+Thanos,Male,Thanos Black Order,616,Omega,14000,95,65,98,98,90,98,Cosmic,Cosmic,Psychic,Teleporting,Close,Attacker,Yes,16,Nebula; Thanos (Infinity Gauntlet)
+Galactus,Male,Cosmic Villains,616,Omega,90000,100,75,100,100,40,90,Cosmic,Cosmic,Psychic,Teleporting; Flight; Mind Control,Long,Attacker,No,0,Ego the Living Planet
+Doctor Doom,Male,Latveria,828,Omega,50000,100,60,100,90,75,85,Tech,Magic,Cosmic,Flight; Mind Control; Teleporting,Long,Strategist,Yes,5,Red Skull; Molecule King Doom; Reid Richards;
+Magneto,Male,Brotherhood of Mutants,616,Alpha,5500,80,65,90,75,65,80,Cosmic,Tech,Psychic,Flight,Long,Attacker,Yes,12,Red Skull; Apocalypse; Mister Sinister
+Loki,Male,Asgardian Villains,616,Alpha,3500,60,58,93,75,68,75,Magic,Magic,Physical,Teleporting; Mind Control,Long,Strategist,Yes,4,Hela; Surtur; Enchantress
+Kang,Male,Kang Chronopolis,616,Omega,8000,70,65,99,80,80,75,Tech,Physical,Magic,Teleporting,Long,Strategist,Yes,0,Ultron
+Ultron,Male,Ultron Unlimited,616,Omega,8500,90,75,97,95,70,100,Tech,Psychic,Magic,Flight; Healing,Long,Attacker,Yes,0,Kang
+Red Skull,Male,Hydra,616,Beta,800,35,40,90,40,72,60,Tech,Psychic,Physical,Mind Control,Close,Strategist,Yes,14,Doctor Doom; Magneto
+Green Goblin,Male,Sinister Six,616,Beta,1400,65,65,90,65,70,70,Tech,Physical,Psychic,Flight; Healing,Long,Attacker,Yes,12,Doctor Octopus
+Doctor Octopus,Male,Sinister Six,616,Beta,1200,65,50,96,55,65,65,Tech,Physical,Psychic,None,Close,Strategist,Yes,12,Green Goblin
+Venom,Male,Symbiote Villains,616,Alpha,2200,85,72,60,85,72,85,Physical,Physical,Cosmic,Healing,Close,Attacker,No,5,Carnage; Knull
+Carnage,Male,Symbiote Villains,616,Alpha,2600,85,80,50,85,60,85,Physical,Physical,Cosmic,Healing,Close,Attacker,No,5,Venom
+Apocalypse,Male,Horsemen of Apocalypse,616,Omega,9500,96,70,95,97,80,98,Tech,Psychic,Magic,Flight; Healing; Teleporting,Close,Attacker,Yes,0,Mister Sinister; Magneto
+Mephisto,Male,Hell Lords,616,Omega,40000,80,75,96,98,45,98,Magic,Magic,Cosmic,Teleporting; Mind Control; Flight,Long,Strategist,Yes,0,Dormammu; Blackheart
+Dormammu,Male,Hell Lords,616,Omega,60000,95,70,85,96,55,95,Magic,Magic,Cosmic,Flight; Teleporting; Mind Control,Long,Attacker,Yes,0,Nightmare; Mephisto; Mordo
+Nightmare,Male,Hell Lords,616,Beta,1400,50,55,85,70,45,75,Psychic,Psychic,Cosmic,Teleporting; Mind Control,Long,Strategist,No,0,Dormammu
+Shuma-Gorath,Male,Cosmic Villains,616,Omega,55000,98,60,90,99,45,98,Magic,Magic,Cosmic,Flight; Mind Control; Teleporting,Long,Attacker,No,0,None
+Knull,Male,Symbiote Villains,616,Omega,45000,98,85,85,96,85,95,Cosmic,Cosmic,Magic,Flight; Healing; Mind Control,Close,Attacker,Yes,5,Venom
+Annihilus,Male,Annihilation Wave,616,Alpha,7000,85,70,80,90,70,90,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,Yes,10,None
+Ronan the Accuser,Male,Kree Empire,616,Alpha,3200,80,55,75,85,85,85,Tech,Physical,Psychic,Flight,Close,Attacker,Yes,0,None
+Nebula,Female,Thanos Black Order,616,Delta,650,60,65,78,72,85,80,Tech,Psychic,Magic,Healing,Close,Attacker,No,16,Thanos
+Proxima Midnight,Female,Thanos Black Order,616,Beta,900,80,75,68,85,94,85,Cosmic,Physical,Psychic,None,Long,Attacker,No,16,None
+Corvus Glaive,Male,Thanos Black Order,616,Beta,950,75,75,72,90,93,85,Physical,Physical,Psychic,Healing,Close,Attacker,Yes,16,None
+Ebony Maw,Male,Thanos Black Order,616,Beta,1100,30,40,96,45,35,65,Psychic,Psychic,Physical,Mind Control; Flight,Long,Strategist,No,16,None
+Cull Obsidian,Male,Thanos Black Order,616,Beta,850,94,40,40,92,75,88,Physical,Physical,Psychic,None,Close,Defender,No,16,None
+Black Swan,Female,Thanos Black Order,616,Beta,1050,70,65,80,75,80,75,Psychic,Cosmic,Physical,Flight; Mind Control,Long,Support,No,16,None
+Supergiant,Female,Thanos Black Order,616,Beta,1000,30,55,80,45,40,60,Psychic,Psychic,Physical,Mind Control; Flight,Long,Support,No,16,None
+Hela,Female,Asgardian Villains,616,Omega,10000,90,72,82,93,88,92,Magic,Magic,Cosmic,Healing,Close,Attacker,Yes,4,Loki
+Surtur,Male,Asgardian Villains,616,Omega,20000,100,55,70,98,80,95,Magic,Magic,Cosmic,Flight,Long,Attacker,No,4,Loki
+Malekith,Male,Asgardian Villains,616,Beta,1200,70,68,85,75,82,80,Magic,Magic,Physical,Teleporting,Close,Strategist,Yes,4,None
+Gorr the God Butcher,Male,Cosmic Villains,616,Omega,12000,92,88,75,90,92,90,Cosmic,Magic,Psychic,Flight,Close,Attacker,No,0,None
+Baron Zemo,Male,Masters of Evil,616,Delta,500,30,40,94,35,85,65,Tech,Psychic,Physical,None,Close,Strategist,Yes,12,None
+Taskmaster,Male,Masters of Evil,616,Delta,480,45,65,80,50,98,70,Physical,Physical,Magic,None,Close,Attacker,No,12,None
+Bullseye,Male,Dark Avengers,616,Delta,380,32,60,70,40,95,65,Physical,Physical,Tech,None,Long,Attacker,No,9,None
+Kingpin,Male,Kingpin Crime Empire,616,Delta,360,55,35,90,70,85,75,Physical,Psychic,Tech,None,Close,Strategist,Yes,0,Norman Osborn
+Norman Osborn,Male,Dark Avengers,616,Delta,650,60,55,92,65,70,65,Tech,Physical,Psychic,Flight,Long,Strategist,Yes,9,Kingpin
+Mystique,Female,Brotherhood of Mutants,616,Delta,560,35,55,85,50,88,70,Physical,Psychic,Tech,Healing,Close,Support,Yes,12,None
+Sabretooth,Male,Brotherhood of Mutants,616,Delta,680,70,65,55,90,82,92,Physical,Physical,Psychic,Healing,Close,Attacker,No,12,Daken
+Juggernaut,Male,Brotherhood of Mutants,616,Alpha,4500,99,45,40,100,65,100,Magic,Physical,Psychic,Healing,Close,Defender,No,12,None
+Mister Sinister,Male,Marauders,616,Beta,1300,65,55,98,90,55,80,Psychic,Physical,Magic,Healing; Mind Control,Long,Strategist,Yes,0,Magneto; Apocalypse
+Nimrod,Male,Sentinels,616,Alpha,7000,90,80,92,96,80,95,Tech,Physical,Magic,Flight; Healing; Teleporting,Long,Attacker,No,15,None
+Bastion,Male,Sentinels,616,Beta,1300,78,70,90,82,70,85,Tech,Physical,Psychic,Flight; Healing,Long,Strategist,Yes,15,None
+Onslaught,Male,X-Men Villains,616,Omega,35000,97,70,90,96,60,92,Psychic,Psychic,Cosmic,Flight; Mind Control,Long,Attacker,No,0,None
+Shadow King,Male,X-Men Villains,616,Alpha,1500,40,50,92,75,35,85,Psychic,Psychic,Magic,Mind Control,Long,Strategist,No,0,None
+Cassandra Nova,Female,X-Men Villains,616,Omega,8000,55,55,95,70,55,75,Psychic,Psychic,Magic,Mind Control; Healing,Close,Strategist,No,0,None
+Selene,Female,Hellfire Club,616,Alpha,6000,60,60,85,82,65,85,Magic,Magic,Physical,Healing; Mind Control,Long,Strategist,Yes,10,None
+Sebastian Shaw,Male,Hellfire Club,616,Delta,600,65,40,88,85,65,85,Physical,Physical,Psychic,None,Close,Defender,Yes,10,None
+Arcade,Male,Murderworld,616,Delta,300,12,25,85,20,20,40,Tech,Tech,Physical,None,Long,Strategist,No,0,None
+Purple Man,Male,Purple Man Crime,616,Delta,420,20,30,75,30,25,50,Psychic,Psychic,Tech,Mind Control,Close,Support,No,0,None
+Killmonger,Male,Wakanda Villains,616,Delta,560,60,70,85,70,95,80,Tech,Physical,Cosmic,None,Close,Attacker,Yes,0,None
+Abomination,Male,Hulk Villains,616,Alpha,4000,96,50,60,96,72,90,Physical,Physical,Psychic,Healing,Close,Defender,No,3,Red Hulk
+Leader,Male,Hulk Villains,616,Beta,900,20,30,100,40,25,60,Tech,Psychic,Physical,Mind Control,Long,Strategist,Yes,3,MODOK
+Red Hulk,Male,Hulk Villains,616,Alpha,4500,96,55,75,95,80,82,Physical,Cosmic,Psychic,Healing,Close,Attacker,Yes,3,Abomination
+Maestro,Male,Hulk Villains,616,Omega,8000,99,60,92,99,85,98,Physical,Physical,Psychic,Healing,Close,Strategist,Yes,3,None
+Enchantress,Female,Asgardian Villains,616,Beta,1000,50,50,80,70,45,75,Magic,Magic,Physical,Teleporting; Mind Control; Flight,Long,Support,No,4,Loki
+Executioner,Male,Asgardian Villains,616,Beta,700,82,40,40,85,82,85,Physical,Physical,Magic,None,Close,Defender,No,4,None
+Absorbing Man,Male,Masters of Evil,616,Delta,650,85,40,35,92,55,80,Magic,Physical,Psychic,None,Close,Defender,No,12,None
+Titania,Female,Masters of Evil,616,Delta,620,84,45,40,85,70,80,Physical,Physical,Psychic,None,Close,Defender,No,12,None
+Wrecker,Male,Wrecking Crew,616,Delta,600,82,40,40,85,60,80,Magic,Physical,Psychic,None,Close,Attacker,Yes,0,None
+Ulik,Male,Asgardian Villains,616,Beta,700,88,45,50,90,78,88,Physical,Physical,Magic,None,Close,Defender,Yes,4,None
+Kurse,Male,Asgardian Villains,616,Beta,1000,96,40,30,97,65,92,Physical,Magic,Psychic,Healing,Close,Defender,No,4,None
+Mangog,Male,Asgardian Villains,616,Omega,15000,100,55,40,99,70,100,Magic,Magic,Cosmic,None,Close,Defender,No,4,None
+Mordo,Male,Hell Lords,616,Beta,1000,35,50,88,50,82,70,Magic,Magic,Physical,Flight; Teleporting,Long,Strategist,Yes,0,Dormammu
+Kaecilius,Male,Hell Lords,616,Beta,700,40,55,80,55,80,70,Magic,Magic,Physical,Teleporting,Close,Attacker,Yes,0,None
+Mandarin,Male,Mandarin Crime,616,Beta,1000,60,55,90,60,95,75,Tech,Physical,Psychic,Flight,Long,Strategist,Yes,0,None
+Fin Fang Foom,Male,Dragon Villains,616,Beta,1200,95,55,75,95,60,85,Magic,Physical,Psychic,Flight,Long,Attacker,No,0,None
+Daken,Male,Dark Avengers,616,Delta,600,55,70,72,85,90,85,Physical,Psychic,Tech,Healing,Close,Attacker,No,9,Sabretooth
+Crossbones,Male,Hydra,616,Delta,400,50,45,55,60,88,75,Physical,Physical,Psychic,None,Close,Attacker,No,14,None
+Arnim Zola,Male,Hydra,616,Beta,950,30,25,96,60,20,70,Tech,Psychic,Magic,Mind Control,Long,Strategist,No,14,None
+MODOK,Male,A.I.M.,616,Beta,900,25,30,100,45,30,55,Psychic,Psychic,Physical,Mind Control; Flight,Long,Strategist,Yes,0,Leader
+Graviton,Male,Masters of Evil,616,Beta,1300,70,55,75,75,45,80,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,Yes,12,None
+Count Nefaria,Male,Masters of Evil,616,Alpha,1500,95,85,70,93,55,80,Cosmic,Physical,Psychic,Flight,Long,Attacker,Yes,12,None
+Korvac,Male,Cosmic Villains,616,Omega,30000,96,80,95,95,55,90,Cosmic,Cosmic,Psychic,Teleporting; Mind Control,Long,Attacker,No,0,None
+Magus,Male,Cosmic Villains,616,Omega,25000,92,75,90,92,70,90,Cosmic,Cosmic,Magic,Flight; Mind Control; Teleporting,Long,Strategist,Yes,0,None
+Ego the Living Planet,Male,Cosmic Villains,616,Omega,28000,98,30,80,99,25,98,Cosmic,Physical,Psychic,Mind Control,Long,Defender,No,0,Galactus
+Terrax,Male,Cosmic Villains,616,Beta,1200,92,70,55,88,80,85,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,No,0,None
+Morg,Male,Cosmic Villains,616,Beta,1150,88,65,45,90,82,85,Cosmic,Cosmic,Psychic,Flight,Close,Attacker,No,0,None
+Super-Skrull,Male,Skrull Empire,616,Beta,1200,85,75,70,85,85,80,Tech,Physical,Psychic,Flight,Long,Attacker,Yes,13,None
+Veranke,Female,Skrull Empire,616,Beta,950,40,50,90,50,75,70,Physical,Psychic,Cosmic,None,Close,Strategist,Yes,13,None
+Paibok,Male,Skrull Empire,616,Beta,700,75,60,70,78,72,75,Magic,Magic,Psychic,Flight,Long,Attacker,No,13,None
+Zzzax,Male,Hulk Villains,616,Beta,800,85,60,25,80,30,75,Tech,Physical,Magic,Flight,Long,Attacker,No,3,None
+Sandman,Male,Sinister Six,616,Delta,600,80,45,45,92,55,85,Physical,Physical,Magic,Healing,Close,Defender,No,12,None
+Electro,Male,Sinister Six,616,Delta,650,45,75,55,55,50,65,Tech,Tech,Physical,Flight,Long,Attacker,No,12,None
+Kraven the Hunter,Male,Sinister Six,616,Delta,560,55,65,78,62,93,80,Physical,Physical,Psychic,None,Close,Attacker,No,12,None
+Mysterio,Male,Sinister Six,616,Delta,450,25,35,85,30,45,55,Tech,Tech,Physical,Flight,Long,Support,No,12,None
+Vulture,Male,Sinister Six,616,Delta,420,50,65,88,45,60,60,Tech,Physical,Psychic,Flight,Long,Attacker,No,12,None
+Rhino,Male,Sinister Six,616,Delta,600,85,45,25,90,50,85,Physical,Physical,Psychic,None,Close,Defender,No,12,None
+Scorpion,Male,Sinister Six,616,Delta,580,72,60,45,75,68,75,Physical,Physical,Psychic,None,Close,Attacker,No,12,None
+Lizard,Male,Sinister Six,616,Delta,650,75,60,70,80,55,75,Physical,Physical,Magic,Healing,Close,Defender,No,12,None
+Morlun,Male,Inheritors,616,Alpha,1600,85,75,80,92,82,98,Magic,Physical,Tech,Healing,Close,Attacker,No,13,None
+Solus,Male,Inheritors,616,Alpha,6000,95,80,85,95,85,92,Magic,Physical,Cosmic,Healing,Close,Attacker,Yes,13,None
+Infinity Ultron,FlipFlop,Ulron Unlimited,29929,Omega,850000,100,98,100,100,85,100,Cosmic,Cosmic,Magic,Teleporting; Flight; Healing; Mind Control,Long,Attacker,Yes,0,None
+D'Spayre,Male,Hell Lords,616,Beta,1000,45,45,80,65,30,75,Psychic,Psychic,Magic,Mind Control; Flight,Long,Support,No,0,None
+Blackheart,Male,Hell Lords,616,Beta,1300,85,65,75,92,55,90,Magic,Magic,Cosmic,Teleporting; Mind Control; Flight,Long,Attacker,No,0,Mephisto
+Satannish,Male,Hell Lords,616,Omega,22000,92,70,85,95,45,95,Magic,Magic,Cosmic,Teleporting; Flight,Long,Attacker,No,0,None
+Pluto,Male,Hell Lords,616,Alpha,1600,88,55,82,92,80,90,Magic,Magic,Cosmic,Teleporting,Close,Strategist,Yes,0,None
+Morgan le Fay,Female,Hell Lords,616,Beta,1100,35,50,92,60,45,75,Magic,Magic,Physical,Flight; Mind Control; Teleporting,Long,Strategist,Yes,0,None
+Blastaar,Male,Negative Zone,616,Beta,1100,88,55,55,88,75,85,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,Yes,0,None
+Wizard,Male,Frightful Four,616,Delta,650,30,40,98,40,40,60,Tech,Tech,Physical,Flight,Long,Strategist,Yes,13,None
+Trapster,Male,Frightful Four,616,Delta,400,30,35,75,35,55,55,Tech,Physical,Magic,None,Long,Support,No,13,None
+Hydro-Man,Male,Sinister Six,616,Delta,550,65,45,45,85,40,75,Physical,Physical,Tech,None,Long,Defender,No,12,None
+The One Below All,Male,Cosmic Villains,616,Omega,900000,100,90,95,100,50,100,Magic,Cosmic,Psychic,Teleporting; Healing; Mind Control,Long,Attacker,Yes,0,None
+Oblivion,Male,Cosmic Villains,616,Omega,95000,100,90,95,100,45,100,Cosmic,Cosmic,Magic,Teleporting,Long,Support,No,0,None
+Chaos King,Male,Cosmic Villains,616,Omega,85000,100,85,80,99,60,100,Cosmic,Cosmic,Magic,Teleporting; Mind Control; Flight,Long,Attacker,No,0,None
+Mad Jim Jaspers,Male,X-Men Villains,616,Omega,70000,100,75,70,90,25,85,Cosmic,Physical,Psychic,Teleporting; Flight,Long,Attacker,No,0,None
+Dark Phoenix,Female,X-Men Villains,616,Omega,80000,100,100,75,95,60,95,Cosmic,Psychic,Magic,Flight; Healing; Mind Control,Long,Attacker,No,0,None
+The Beyonders,Male,Cosmic Villains,616,Omega,900000,100,95,98,100,45,100,Cosmic,Cosmic,Psychic,Teleporting; Flight,Long,Attacker,No,0,None
+Molecule King Doom,Male,Latveria,616,Omega,500000,100,75,100,95,75,90,Cosmic,Cosmic,Physical,Teleporting; Flight,Long,Strategist,Yes,5,Doctor Doom
+Abraxas,Male,Cosmic Villains,616,Omega,90000,100,90,90,98,55,95,Cosmic,Cosmic,Magic,Teleporting; Flight,Long,Attacker,No,0,None
+Thanos (Infinity Gauntlet),Male,Thanos Black Order,616,Omega,400000,100,100,100,100,90,100,Cosmic,Cosmic,Physical,Teleporting; Flight; Healing; Mind Control,Long,Attacker,Yes,16,Thanos
+Cyttorak,Male,Hell Lords,616,Omega,45000,98,65,75,99,60,100,Magic,Magic,Cosmic,Teleporting,Long,Attacker,No,0,None
+Chthon,Male,Hell Lords,616,Omega,50000,98,70,92,97,45,98,Magic,Magic,Cosmic,Teleporting; Mind Control,Long,Strategist,No,0,None
+Zom,Male,Hell Lords,616,Omega,30000,98,70,40,97,55,95,Magic,Magic,Psychic,Flight,Long,Attacker,No,0,None
+Arishem the Judge,Male,Celestials,616,Omega,40000,100,75,98,100,40,100,Cosmic,Cosmic,Psychic,Flight; Teleporting,Long,Strategist,Yes,15,None
+Exitar,Male,Celestials,616,Omega,35000,100,65,95,100,35,100,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,No,15,None
+The Void,Male,Dark Avengers,616,Omega,16000,100,95,80,98,55,92,Cosmic,Cosmic,Psychic,Flight; Healing; Mind Control; Teleporting,Long,Attacker,No,9,None
+Phalanx,Male,Annihilation Wave,616,Omega,9000,70,65,85,80,60,95,Tech,Physical,Magic,Healing; Mind Control,Close,Support,No,10,None
+Hyperion (Evil),Male,Squadron Sinister,616,Omega,11000,97,92,70,96,70,95,Cosmic,Cosmic,Magic,Flight,Long,Attacker,Yes,0,None
+Vulcan,Male,X-Men Villains,616,Omega,9000,85,80,75,82,78,85,Cosmic,Cosmic,Psychic,Flight,Long,Attacker,Yes,0,None
+Proteus,Male,X-Men Villains,616,Omega,12000,90,65,55,40,30,45,Psychic,Cosmic,Physical,Flight; Mind Control,Long,Attacker,No,0,None
+Cul Borson,Male,Asgardian Villains,616,Omega,13000,96,65,75,95,85,92,Magic,Magic,Cosmic,Mind Control,Close,Attacker,Yes,4,None
+King Emperor Doom,Male,Battle World,828616,Omega,500000,100,100,100,100,100,100,Tech,Magic,Cosmic,Flight; Mind Control; Teleporting,Long,Strategist,Yes,1000,Red Skull; Molecule King Doom; Reid Richards;
